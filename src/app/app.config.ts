@@ -7,6 +7,10 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
+import { provideStore } from '@ngrx/store';
+import { provideEffects } from '@ngrx/effects';
+import { studentsReducer } from './store/students.reducer';
+import { StudentsEffects } from './store/students.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,6 +21,8 @@ export const appConfig: ApplicationConfig = {
     // the fake API now and talk to Laravel later.
     // COMMON MISTAKE: skipping this line gives "No provider for HttpClient".
     provideHttpClient(),
+    provideStore({ students: studentsReducer }),
+    provideEffects([StudentsEffects]),
 
     provideClientHydration(),
   ],

@@ -39,10 +39,23 @@
       }
     </nav>
 
-    <!-- STEP 4: The login button uses the shared .btn styles from styles.css. -->
-    <a class="btn header__login" routerLink="/login">
-      Student login
-      <img src="icons/arrow-up-right.svg" alt="" aria-hidden="true" />
-    </a>
+    <!-- STEP 4: Saved count + login/profile button -->
+    <div class="header__actions">
+      <p class="header__saved" aria-live="polite">
+        Saved <span class="header__count">{{ saved.count() }}</span>
+      </p>
+      <!-- Signed in? Show "My Profile". Not signed in? Show "Student login". -->
+      @if (auth.currentUser()) {
+        <a class="btn header__login" routerLink="/profile">
+          My Profile
+          <img src="icons/user-round.svg" alt="" aria-hidden="true" />
+        </a>
+      } @else {
+        <a class="btn header__login" routerLink="/login">
+          Student login
+          <img src="icons/arrow-up-right.svg" alt="" aria-hidden="true" />
+        </a>
+      }
+    </div>
   </div>
 </header>

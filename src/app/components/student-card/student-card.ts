@@ -1,37 +1,42 @@
-/* =====================================================================
-   FILE: src/app/components/student-card/student-card.ts
-   WHAT: The logic for an individual student card component.
-   WHY:  Receives student data via a required signal input, manages image
-         fallback state reactively with signals and computed, and exposes
-         safe properties for template rendering and routing.
-   ===================================================================== */
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Student } from '../../models/student.model';
+import { SavedService } from '../../services/saved.service';
 
 @Component({
-  selector: 'app-student-card',
   imports: [RouterLink],
-  templateUrl: './student-card.html',
+  selector: 'app-student-card',
   styleUrl: './student-card.css',
+  templateUrl: './student-card.html',
 })
 export class StudentCard {
-  // The parent page will give us one student through this required input.
+  // The parent page will give us one student through this input.
   readonly student = input.required<Student>();
 
+  // The shared service. The card does not own the saved list; it only asks.
+  private readonly saved = inject(SavedService);
+
+  // Is THIS student saved? computed() re-runs when the service's list changes.
+  protected readonly isSaved = computed(() => this.saved.isSaved(this.student().id));
+
   // State: Did the portrait fail to load?
-  // We keep track of this in a signal to reactively switch to a fallback.
   private readonly imageFailed = signal(false);
 
   // Derived state: The photo URL actually displayed.
-  // Recomputes automatically if imageFailed changes or if the student changes.
   protected readonly photoSrc = computed(() =>
     this.imageFailed() ? 'images/placeholder-portrait.svg' : this.student().photo,
   );
 
-  // Event handler called by the template when the <img> fails to load.
   protected onImageError(): void {
     this.imageFailed.set(true);
+  }
+
+  protected onToggleSaved(event: Event): void {
+    // The whole card is a link. Without these two lines, a click on the
+    // heart would ALSO open the student's profile.
+    event.preventDefault();
+    event.stopPropagation();
+    this.saved.toggle(this.student().id);
   }
 }

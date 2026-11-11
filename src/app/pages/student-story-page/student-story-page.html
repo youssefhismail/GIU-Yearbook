@@ -1,0 +1,23 @@
+<!-- FILE: pages/student-story-page/student-story-page.html -->
+<section class="story">
+  <a class="story__back" routerLink="/">← Back to the directory</a>
+
+  @if (student(); as s) {
+    <article class="story__card">
+      <img class="story__photo" [src]="s.photo" [alt]="'Portrait of ' + s.name" />
+      <div class="story__body">
+        <p class="overline">CLASS OF {{ s.classYear }}</p>
+        <h1 class="story__name">{{ s.name }}</h1>
+        <p class="story__meta">{{ s.faculty }} · Class of {{ s.classYear }}</p>
+        <p class="story__quote">“{{ s.quote }}”</p>
+      </div>
+    </article>
+  } @else if (loading()) {
+    <p class="story__status" role="status">Loading the student…</p>
+  } @else if (errorMessage()) {
+    <p class="story__status" role="alert">{{ errorMessage() }}</p>
+  } @else {
+    <p class="story__status" role="status">We could not find this student.</p>
+  }
+</section>
+
