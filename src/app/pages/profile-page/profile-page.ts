@@ -79,6 +79,7 @@ export class ProfilePage implements OnInit, HasUnsavedChanges {
         this.form.patchValue(draft.values);
         this.savedAt.set(draft.savedAt);
       } else {
+        // No draft exists yet, so start with the student's directory quote.
         this.form.patchValue({ quote: student.quote });
       }
       // patchValue counts as a "change", so reset the flag afterwards.
