@@ -41,11 +41,12 @@ The Postman pre-request script still sends the header, so the collection works e
    ```
    The first one gives `meta.total` and `last_page`. The second one fetches only the 6 rows of the page.
 3. **A seeder.** `database/factories/StudentFactory.php` and `database/seeders/StudentSeeder.php` (30 fake students, faculties taken from `Student::FACULTIES`).
-   `DatabaseSeeder` calls it, so `php artisan migrate:fresh --seed` rebuilds the tables and fills them.
+   Run it with `php artisan db:seed --class=StudentSeeder`.
+   (In Lab 9 `DatabaseSeeder` called it. Lab 9C replaced `DatabaseSeeder` so that it only creates the login for Maya Hassan, which links to the existing student named Maya Hassan. After `migrate:fresh` there is no such student, so create the 8 students again first, then run `db:seed`.)
    A seeder writes straight to the database with Eloquent: it is fast and repeatable, but it skips the HTTP layer, the validation and the controller.
    POSTing by hand goes through the whole API, so it also tests the API, but it is slow and has to be repeated by hand after every reset.
 
-Tests: `php artisan test` runs 8 feature tests (validation 422s, PUT vs PATCH, 201 + classYear mapping, the seeder, and the photo upload with a faked Cloudinary). All pass.
+Tests: `php artisan test` runs the feature tests (validation 422s, PUT vs PATCH, 201 + classYear mapping, the seeder, and the photo upload with a faked Cloudinary). Since Lab 9C the write tests act as a signed-in user, because writes need a login. All pass.
 
 ## Reflection questions
 

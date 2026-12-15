@@ -12,6 +12,7 @@
            set useMockApi to false and check that apiUrl matches.
    ===================================================================== */
 export const environment = {
-  useMockApi: true,
-  apiUrl: 'http://localhost:8000/api',
+  useMockApi: true, // staff (and later the gallery) still read JSON files
+  useMockAuth: false, // LAB 9B: login, /me and logout go to Laravel
+  apiUrl: '/api', // relative: the dev server proxy forwards /api to Laravel
 };

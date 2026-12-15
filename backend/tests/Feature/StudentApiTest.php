@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -11,6 +12,15 @@ use Tests\TestCase;
 class StudentApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    // LAB 9C: every write needs a signed-in user (auth:sanctum), so these
+    // tests act as one. AuthApiTest checks what a visitor gets (401).
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_upload_photo_saves_cloudinary_url_and_deletes_old_photo_and_destroy_cleans_up(): void
     {

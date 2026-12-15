@@ -2,26 +2,24 @@
 
 namespace Database\Seeders;
 
+use App\Models\Student;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        $this->call(StudentSeeder::class);
+        // STEP 2: The same account the mock server had. FOR THE LAB ONLY:
+        // a real project never writes a password in code.
+        // The password is hashed for us: the User model has a 'hashed' cast.
+        User::create([
+            'name' => 'Maya Hassan',
+            'email' => 'mock.user@student.giu-uni.de',
+            'password' => 'password123',
+        ])->forceFill([
+            // The login belongs to the student you created first in Lab 9 (Maya).
+            'student_id' => Student::where('name', 'Maya Hassan')->value('id'),
+        ])->save();
     }
 }

@@ -15,7 +15,7 @@ use Illuminate\Validation\Rule;
  */
 class StoreStudentRequest extends FormRequest
 {
-    /** No login yet (that is Lab 9C), so everybody may send this request. */
+    /** auth:sanctum on the route already requires a signed-in user (Lab 9C). Any signed-in user may send this request. */
     public function authorize(): bool
     {
         return true;
